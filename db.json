@@ -1,10 +1,22 @@
 {
   "products": [
     {
-      "name": "GFDGH",
-      "description": "FDGD",
-      "price": "234",
-      "id": "BafcdMCp4kI"
+      "name": "hi",
+      "description": "hellojh",
+      "price": "8555",
+      "id": "jZyXr98ooNE"
+    },
+    {
+      "name": "apple",
+      "description": "phone",
+      "price": "353536653",
+      "id": "lOCKVRoL3Yg"
+    },
+    {
+      "name": "apple",
+      "description": "ghvgf",
+      "price": "5878454",
+      "id": "q3nAW9gX7_I"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
