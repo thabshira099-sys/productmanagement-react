@@ -1,14 +1,13 @@
 
-import { useState, useEffect, useRef, useMemo,useCallback } from 'react';
-
+import { useState, useEffect, useRef, useMemo,useCallback,memo} from 'react';
 import './App.css';
 import './index.css';
 function App() {
-  const renderCount = useRef(0);
+  // const renderCount = useRef(0);
 
-  renderCount.current++;
+  // renderCount.current++;
 
-  console.log("App rendered:", renderCount.current);
+  // console.log("App rendered:", renderCount.current);
 
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -22,7 +21,7 @@ function App() {
 
     const storedProducts = localStorage.getItem('products');
 
-    return storedProducts ? JSON.parse(storedProducts) : [];
+    return storedProducts ? JSON.parse(storedProducts) : []; 
 
   });
 
@@ -69,9 +68,6 @@ function App() {
     fetchProducts();
 
   }, []);
-
-
-  
 
   async function handleAddProduct() {
 
@@ -130,11 +126,8 @@ function App() {
     }
 
   }
-
-
-  
-
-  async function handleDeleteProduct(id) {
+  const  handleDeleteProduct=useCallback(async(id) => {
+    console.log('rerenderend handleDeleteProduct:');
 
     try {
 
@@ -172,12 +165,13 @@ function App() {
 
     }
 
-  }
+  }, [editId]);
 
 
   
 
-  const handleEditProduct=useCallback((product) => {
+const handleEditProduct=useCallback((product) => {
+    console.log('Editing product:', product);
 
     setEditId(product.id);
 
@@ -189,8 +183,6 @@ function App() {
 
   },[]);
 
-
-  
 
   async function handleUpdateProduct() {
 
@@ -252,11 +244,9 @@ function App() {
 
   }
 
-
-
   const filteredProducts = useMemo(() => {
 
-    console.log("Filtering products...");
+    console.log("Filtering ");
 
     return products.filter((product) =>
       product.name.toLowerCase().includes(search.toLowerCase())
@@ -264,18 +254,12 @@ function App() {
 
   }, [products, search]);
 
-
-  
-  return (
-
+  return ( 
     <div className="bg-white min-h-screen flex flex-col items-center justify-center p-4">
 
       <h1 className="text-3xl font-bold mb-4">
         Product List
       </h1>
-
-
-      
 
       <input
         type="text"
@@ -287,10 +271,6 @@ function App() {
 
 
       <div className="w-full max-w-md">
-
-
-       
-
         <input
           type="text"
           ref={nameInputRef}
@@ -299,9 +279,6 @@ function App() {
           onChange={(e) => setName(e.target.value)}
           className="border border-gray-300 rounded p-2 mb-2 w-full"
         />
-
-
-
         <input
           type="text"
           placeholder="Product Description"
@@ -309,10 +286,6 @@ function App() {
           onChange={(e) => setDescription(e.target.value)}
           className="border border-gray-300 rounded p-2 mb-2 w-full"
         />
-
-
-        
-
         <input
           type="text"
           placeholder="Product Price"
@@ -322,10 +295,6 @@ function App() {
           }
           className="border border-gray-300 rounded p-2 mb-2 w-full"
         />
-
-
-     
-
         <button
           onClick={editId !== null ? handleUpdateProduct : handleAddProduct}
           className="bg-blue-500 hover:bg-blue-600 text-white rounded p-2 w-full"
@@ -333,8 +302,6 @@ function App() {
           {editId !== null ? 'Update Product' : 'Add Product'}
         </button>
 
-
-       
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-4 w-full">
 
@@ -358,10 +325,8 @@ function App() {
   );
 
 }
-
-
-
-function ProductItem({product, handleEditProduct,handleDeleteProduct}) {
+const ProductItem = memo(({product, handleEditProduct,handleDeleteProduct}) => {
+    console.log("Rendering ProductItem:", product.name);
 
   return (
 
@@ -378,6 +343,7 @@ function ProductItem({product, handleEditProduct,handleDeleteProduct}) {
       <p className="text-gray-800 font-semibold">
         {product.price}
       </p>
+      
 
 
       <div className="flex gap-2 mt-3">
@@ -396,6 +362,7 @@ function ProductItem({product, handleEditProduct,handleDeleteProduct}) {
         >
           Delete
         </button>
+        
 
       </div>
 
@@ -403,7 +370,5 @@ function ProductItem({product, handleEditProduct,handleDeleteProduct}) {
 
   );
 
-}
-
-
+});
 export default App;

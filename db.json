@@ -1,22 +1,28 @@
 {
   "products": [
     {
-      "name": "hi",
-      "description": "hellojh",
-      "price": "8555",
-      "id": "jZyXr98ooNE"
+      "name": "saxxc",
+      "description": "axcxc",
+      "price": "12324",
+      "id": "PiMF3426a3U"
     },
     {
-      "name": "apple",
-      "description": "phone",
-      "price": "353536653",
-      "id": "lOCKVRoL3Yg"
+      "name": "wqwd",
+      "description": "def",
+      "price": "121323",
+      "id": "pZ9N3O50BgQ"
     },
     {
-      "name": "apple",
-      "description": "ghvgf",
-      "price": "5878454",
-      "id": "q3nAW9gX7_I"
+      "name": "bcnbn",
+      "description": "vcxb",
+      "price": "23",
+      "id": "dKDj29QY_v8"
+    },
+    {
+      "name": "xscscscv",
+      "description": "dssd",
+      "price": "2323424",
+      "id": "b6d5JoweiVU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
